@@ -17,8 +17,11 @@ import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader, ConcatDataset
 from torch.optim.lr_scheduler import ReduceLROnPlateau
 from tqdm import tqdm
-import mlflow
-import mlflow.pytorch
+try:
+    import mlflow
+    import mlflow.pytorch
+except ImportError:
+    mlflow = None
 
 import config
 from data.data_pipeline import DataPipeline

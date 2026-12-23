@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -28,7 +30,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install numpy pandas scipy scikit-learn torch-geometric hmmlearn EMD-signal yfinance pydantic
+          pip install numpy pandas scipy scikit-learn torch-geometric hmmlearn EMD-signal yfinance pydantic tqdm
 
       - name: Run batch precompute and push to Supabase & Upstash Redis
         env:
