@@ -45,6 +45,26 @@ class InferencePipeline:
                 return int(tensor.shape[1])
         raise ValueError("Unable to infer n_features from model checkpoint state_dict.")
 
+    @staticmethod
+    def _infer_arch_from_state_dict(state_dict: Dict[str, torch.Tensor]) -> Dict[str, int]:
+        """Infer model dimensions directly from a checkpoint state_dict."""
+        arch: Dict[str, int] = {}
+        if "tft.feature_proj.0.weight" in state_dict:
+            arch["TFT_HIDDEN_SIZE"] = int(state_dict["tft.feature_proj.0.weight"].shape[0])
+        if "mamba_input_proj.weight" in state_dict:
+            arch["MAMBA_D_MODEL"] = int(state_dict["mamba_input_proj.weight"].shape[0])
+        layer_indices = []
+        for k in state_dict.keys():
+            if k.startswith("mamba.forward_layers."):
+                parts = k.split(".")
+                if len(parts) >= 3 and parts[2].isdigit():
+                    layer_indices.append(int(parts[2]))
+        if layer_indices:
+            arch["MAMBA_NUM_LAYERS"] = max(layer_indices) + 1
+        if "fusion.norm.weight" in state_dict:
+            arch["FUSION_HIDDEN_DIM"] = int(state_dict["fusion.norm.weight"].shape[0])
+        return arch
+
     def _load_preprocessor(self) -> Optional[Dict[str, Any]]:
         preprocessor_path = os.path.join(config.MODEL_DIR, "preprocessor.json")
         if os.path.exists(preprocessor_path):
@@ -73,10 +93,24 @@ class InferencePipeline:
             )
             self.preprocessor = None
 
-        self.model = MRAFTModel(n_features=self.n_features).to(self.device)
+        # Match model architecture to checkpoint weights (works across old & new configs)
+        arch_overrides = self._infer_arch_from_state_dict(state_dict)
+        saved_config = {}
+        for attr, value in arch_overrides.items():
+            saved_config[attr] = getattr(config, attr)
+            setattr(config, attr, value)
+        try:
+            self.model = MRAFTModel(n_features=self.n_features).to(self.device)
+        finally:
+            for attr, value in saved_config.items():
+                setattr(config, attr, value)
+
         self.model.load_state_dict(state_dict)
         self.model.eval()
-        logger.info(f"Model loaded successfully from {model_path} (n_features={self.n_features}).")
+        logger.info(
+            f"Model loaded successfully from {model_path} "
+            f"(n_features={self.n_features}, arch={arch_overrides})."
+        )
 
     def _load_market_data(self, ticker: str) -> pd.DataFrame:
         """Load OHLCV data from local cache first, falling back to yfinance."""
