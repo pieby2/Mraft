@@ -3,7 +3,7 @@
 // 2. Optionally add SUPABASE_URL + SUPABASE_ANON_KEY so cached predictions
 //    load in <100ms directly from Supabase even when the HF Space is asleep!
 (function () {
-    const HF_SPACE_URL = "https://YOUR-USERNAME-YOUR-SPACE.hf.space";
+    const HF_SPACE_URL = "https://piebytwo-maft.hf.space";
     const SUPABASE_URL = "https://vudsyuiymjtgfrouiddw.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_WbjU8AS7x5sEywcv-DG_og_6rOpMUtI"; // public read-only key (safe in browser)
 
