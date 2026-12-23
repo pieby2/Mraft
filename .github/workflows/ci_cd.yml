@@ -24,7 +24,7 @@ jobs:
         pip install pytest
     - name: Run unit tests
       run: |
-        pytest tests/ -v
+        python -m pytest tests/ -v
 
   retrain:
     needs: test
