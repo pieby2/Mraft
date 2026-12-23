@@ -1,0 +1,86 @@
+[
+    {
+        "timestamp": "2026-09-04T22:30:24.559259",
+        "ticker": "AAPL",
+        "overall_sentiment": "Bullish",
+        "sentiment_score": 0.28577020940800857,
+        "posts_analyzed": 228
+    },
+    {
+        "timestamp": "2026-09-04T22:30:50.138944",
+        "ticker": "TSLA",
+        "overall_sentiment": "Bearish",
+        "sentiment_score": -0.05077625640010812,
+        "posts_analyzed": 384
+    },
+    {
+        "timestamp": "2026-09-04T23:10:29.109967",
+        "ticker": "AAPL",
+        "overall_sentiment": "Bearish",
+        "sentiment_score": -0.2021339015577077,
+        "posts_analyzed": 198
+    },
+    {
+        "timestamp": "2026-09-04T23:23:57.732854",
+        "ticker": "TSLA",
+        "overall_sentiment": "Bearish",
+        "sentiment_score": -0.10750617940190949,
+        "posts_analyzed": 240
+    },
+    {
+        "timestamp": "2026-09-04T23:24:21.452333",
+        "ticker": "NVDA",
+        "overall_sentiment": "Bullish",
+        "sentiment_score": 0.3519896270940114,
+        "posts_analyzed": 156
+    },
+    {
+        "timestamp": "2026-09-05T03:23:54.660796",
+        "ticker": "AAPL",
+        "overall_sentiment": "Bullish",
+        "sentiment_score": 0.24468267695298077,
+        "posts_analyzed": 306
+    },
+    {
+        "timestamp": "2026-09-05T03:46:40.842656",
+        "ticker": "AAPL",
+        "overall_sentiment": "Bullish",
+        "sentiment_score": 0.014782085217828232,
+        "posts_analyzed": 528
+    },
+    {
+        "timestamp": "2026-09-05T03:51:58.221608",
+        "ticker": "AAPL",
+        "overall_sentiment": "Bullish",
+        "sentiment_score": 0.09303285542154188,
+        "posts_analyzed": 363
+    },
+    {
+        "timestamp": "2026-09-05T03:56:19.062496",
+        "ticker": "AAPL",
+        "overall_sentiment": "Bearish",
+        "sentiment_score": -0.04455762516240867,
+        "posts_analyzed": 429
+    },
+    {
+        "timestamp": "2026-09-05T03:59:36.643828",
+        "ticker": "TSLA",
+        "overall_sentiment": "Bearish",
+        "sentiment_score": -0.2465519408791206,
+        "posts_analyzed": 500
+    },
+    {
+        "timestamp": "2026-09-05T04:02:57.613747",
+        "ticker": "AAPL",
+        "overall_sentiment": "Bullish",
+        "sentiment_score": 0.3351871272357184,
+        "posts_analyzed": 150
+    },
+    {
+        "timestamp": "2026-09-05T10:49:29.367025",
+        "ticker": "AAPL",
+        "overall_sentiment": "Bearish",
+        "sentiment_score": -0.23642887880269012,
+        "posts_analyzed": 250
+    }
+]

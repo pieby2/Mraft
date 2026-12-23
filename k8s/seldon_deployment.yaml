@@ -1,0 +1,26 @@
+apiVersion: machinelearning.seldon.io/v1
+kind: SeldonDeployment
+metadata:
+  name: mraft-model
+spec:
+  name: mraft-model
+  predictors:
+  - componentSpecs:
+    - spec:
+        containers:
+        - name: classifier
+          image: mraft-api:production
+          env:
+          - name: SELDON_LOG_LEVEL
+            value: DEBUG
+    name: production
+    replicas: 2
+    traffic: 90
+  - componentSpecs:
+    - spec:
+        containers:
+        - name: classifier
+          image: mraft-api:canary
+    name: canary
+    replicas: 1
+    traffic: 10

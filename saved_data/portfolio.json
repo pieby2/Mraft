@@ -1,0 +1,28 @@
+{
+    "cash": 85111.0,
+    "positions": {
+        "HDFCBANK.NS": {
+            "quantity": 21,
+            "avg_price": 709.0
+        }
+    },
+    "trade_history": [
+        {
+            "ticker": "HDFCBANK.NS",
+            "action": "BUY",
+            "quantity": 10,
+            "price": 709.0,
+            "total": 7090.0,
+            "timestamp": "2026-08-31 19:39:24"
+        },
+        {
+            "ticker": "HDFCBANK.NS",
+            "action": "BUY",
+            "quantity": 11,
+            "price": 709.0,
+            "total": 7799.0,
+            "timestamp": "2026-08-31 19:59:24"
+        }
+    ],
+    "initial_capital": 100000.0
+}

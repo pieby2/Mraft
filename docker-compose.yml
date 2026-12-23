@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  mraft-api:
+    build: .
+    ports:
+      - "8000:7860"
+    volumes:
+      - ./saved_models:/app/saved_models
+      - ./saved_data:/app/saved_data
+      - ./results:/app/results
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PORT=7860
+
+  mlflow-server:
+    image: python:3.11-slim
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
+    working_dir: /app
+    command: >
+      bash -c "pip install mlflow && mlflow ui --host 0.0.0.0 --port 5000"
+
+  streamlit:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./results:/app/results
+      - ./plots:/app/plots
+    command: >
+      bash -c "streamlit run dashboard_app.py --server.address=0.0.0.0 --server.port=8501"

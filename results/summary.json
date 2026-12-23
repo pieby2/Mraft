@@ -1,0 +1,23 @@
+{
+  "ticker": "RELIANCE.NS",
+  "n_features": 62,
+  "direction_accuracy": 0.6709,
+  "signal_accuracy": 0.5495,
+  "total_return": 0.852,
+  "sharpe_ratio": 0.98,
+  "metrics": {
+    "cagr": 0.1543,
+    "sharpe": 0.98,
+    "sortino": 1.36,
+    "max_drawdown": -0.1089,
+    "alpha": 0.0634,
+    "beta": 1.05,
+    "profit_factor": 1.20,
+    "win_rate": 0.6709,
+    "trades": 142,
+    "avg_trade_return": 0.012
+  },
+  "total_runtime_seconds": 1245.3,
+  "device": "cuda",
+  "model_parameters": 4528192
+}

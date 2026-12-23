@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaSense AI Dashboard</title>
+    <link rel="stylesheet" href="./styles.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lightweight-charts@3.8.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body class="dark-theme">
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+                <span>AlphaSense AI</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    Market Predictions
+                </a>
+                <a href="#" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    Social Sentiment
+                </a>
+                <a href="#" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    My Portfolio
+                </a>
+                <a href="#" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    Macro Regime
+                </a>
+                <a href="#" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Risk Monitor
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            
+            <!-- Top Header -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="ticker-input" placeholder="Search stocks, tickers..." autocomplete="off">
+                </div>
+                <div id="backend-status" style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; padding:0.35rem 0.75rem; border-radius:999px; border:1px solid var(--border-color); background:var(--bg-panel); color:var(--text-muted); white-space:nowrap;">
+                    <span id="backend-status-dot" style="width:8px; height:8px; border-radius:50%; background:#eab308; display:inline-block;"></span>
+                    <span id="backend-status-text">Connecting to AI backend...</span>
+                </div>
+            </header>
+
+            <div id="anomaly-banner" class="anomaly-banner" style="display:none;">
+                <span class="anomaly-pulse"></span>
+                <span>⚠️ ANOMALY DETECTED — Threat Level: <strong id="anomaly-threat">CRITICAL</strong> — <span id="anomaly-desc">Unusual market activity detected</span></span>
+                <button onclick="document.getElementById('anomaly-banner').style.display='none'" style="background:none;border:none;color:var(--text-main);cursor:pointer;font-size:1.2rem;margin-left:auto;">✕</button>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <main class="dashboard-grid">
+                
+                <!-- Left Column (spans 2/3 width) -->
+                <div class="grid-left">
+                    <!-- Restored Functional Modules: Chart and Order Ticket -->
+                    <div class="grid-bottom-split" style="margin-bottom: 1.5rem;" id="analysis-section">
+                        <!-- Chart -->
+                        <div class="card panel-half" style="grid-column: span 2; display: flex; flex-direction: column;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <h2 class="panel-title" style="margin: 0;" id="chart-title">Market Chart</h2>
+                                <div id="hero-signal" class="badge badge-green" style="display: none; font-size: 1rem; padding: 0.25rem 0.75rem;">AWAITING</div>
+                            </div>
+                            <div class="indicator-bar" id="indicator-toggles">
+                                <button class="indicator-btn" onclick="toggleIndicator('sma20')">SMA 20</button>
+                                <button class="indicator-btn" onclick="toggleIndicator('sma50')">SMA 50</button>
+                                <button class="indicator-btn" onclick="toggleIndicator('ema12')">EMA 12</button>
+                                <button class="indicator-btn" onclick="toggleIndicator('bollinger')">Bollinger</button>
+                                <button class="indicator-btn" onclick="toggleIndicator('rsi')">RSI</button>
+                                <button class="indicator-btn" onclick="toggleIndicator('macd')">MACD</button>
+                            </div>
+                            <div id="tv-chart" style="width: 100%; height: 300px; flex: 1;"></div>
+                            <div id="rsi-chart" style="width: 100%; height: 100px; display: none; margin-top: 0.5rem;"></div>
+                        </div>
+
+                        <!-- Order Ticket -->
+                        <div class="card panel-half">
+                            <h2 class="panel-title">Execute Order Ticket</h2>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--text-muted);">Ticker</span>
+                                    <strong id="trade-ticker" style="font-size: 1.2rem;">--</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--text-muted);">Market Price</span>
+                                    <span id="trade-live-price">--</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: var(--text-muted);">Quantity</span>
+                                    <input type="number" id="trade-qty" value="10" min="1" style="background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px; width: 80px; text-align: center;">
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--text-muted);">Est. Cost</span>
+                                    <span id="trade-est">--</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+                                    <span style="color: var(--text-muted);">Commission + Slippage</span>
+                                    <span id="trade-fees" style="color: var(--text-muted);">--</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <span style="color: var(--text-muted);">Order Type</span>
+                                    <select id="order-type" style="background: var(--bg-dark); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: 4px; flex: 1;">
+                                        <option value="MARKET">Market Order</option>
+                                        <option value="TWAP">TWAP</option>
+                                        <option value="VWAP">VWAP</option>
+                                        <option value="ICEBERG">Iceberg</option>
+                                    </select>
+                                </div>
+                                <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                    <button id="btn-buy" style="flex: 1; padding: 0.75rem; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; color: white; background: var(--buy-green);">BUY</button>
+                                    <button id="btn-sell" style="flex: 1; padding: 0.75rem; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; color: white; background: var(--sell-red);">SELL</button>
+                                </div>
+                                <div id="trade-status" style="text-align: center; font-size: 0.8rem; min-height: 1.2rem;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Backtest & Infrastructure -->
+                        <div class="card panel-half" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <h2 class="panel-title" style="margin: 0;">System & Backtest Data</h2>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">CAGR</div>
+                                    <div id="metric-cagr" style="font-weight: 600;">--</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">Sharpe</div>
+                                    <div id="metric-sharpe" style="font-weight: 600;">--</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">Win Rate</div>
+                                    <div id="metric-acc" style="font-weight: 600;">--</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">Max DD</div>
+                                    <div id="metric-dd" style="font-weight: 600;">--</div>
+                                </div>
+                            </div>
+                            <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Data Drift</span>
+                                    <span id="drift-value" style="font-size: 0.75rem;">--</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Online Learner</span>
+                                    <span id="learner-value" style="font-size: 0.75rem;">--</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Inference Pods</span>
+                                    <span id="k8s-value" style="font-size: 0.75rem;">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Trade Rationale -->
+                    <div class="card panel-full" id="rationale-card" style="display:none; margin-bottom: 1.5rem;">
+                        <h2 class="panel-title">🤖 AI Trade Rationale</h2>
+                        <div id="rationale-summary" style="font-weight:600; margin-bottom:0.75rem; color: var(--buy-green);"></div>
+                        <div id="rationale-text" style="font-size:0.85rem; line-height:1.6; color: var(--text-muted);"></div>
+                        <div id="rationale-factors" style="margin-top:1rem;"></div>
+                        <div style="margin-top:0.75rem; display:flex; gap:0.5rem; align-items:center;">
+                            <span style="font-size:0.75rem; color: var(--text-muted);">Risk Level:</span>
+                            <span id="rationale-risk" class="badge"></span>
+                        </div>
+                    </div>
+
+                    <!-- Top Stock Picks Table -->
+                    <div class="card panel-full">
+                        <h2 class="panel-title">Top Stock Picks & Predictions</h2>
+                        <div class="asset-tabs">
+                            <button class="asset-tab active" onclick="filterPicks('ALL')">All Assets</button>
+                            <button class="asset-tab" onclick="filterPicks('EQUITY')">Equities</button>
+                            <button class="asset-tab" onclick="filterPicks('CRYPTO')">Crypto</button>
+                            <button class="asset-tab" onclick="filterPicks('FOREX')">Forex</button>
+                        </div>
+                        <table class="data-table" id="picks-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticker</th>
+                                    <th>Company</th>
+                                    <th>Price</th>
+                                    <th>Predicted Trend</th>
+                                    <th>ML Model Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td colspan="5" style="text-align: center; color: #6b7280;">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Bottom Split: Portfolio and Insights -->
+                    <div class="grid-bottom-split">
+                        
+                        <!-- Paper Trading Portfolio -->
+                        <div class="card panel-half">
+                            <h2 class="panel-title">Paper Trading Portfolio</h2>
+                            <div class="portfolio-header">
+                                <div class="port-bal">
+                                    <span class="port-label">Account Balance</span>
+                                    <span class="port-val" id="port-total">--</span>
+                                </div>
+                                <div class="port-pnl">
+                                    <span class="port-label">Total P/L ⓘ</span>
+                                    <div class="pnl-badges">
+                                        <span class="badge badge-green" id="port-pnl-val">--</span>
+                                        <span class="badge badge-red" id="port-return-val">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <table class="data-table small-table">
+                                <thead>
+                                    <tr>
+                                        <th>Position</th>
+                                        <th>Price</th>
+                                        <th>P/L/loss</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="port-positions">
+                                    <tr><td colspan="3" style="text-align: center; color: #6b7280;">No positions</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- AI Model Insights -->
+                        <div class="card panel-half">
+                            <h2 class="panel-title">AI Model Insights</h2>
+                            <div class="insights-list">
+                                <div class="insight-item">
+                                    <div class="insight-text">
+                                        <div class="insight-label">Technical indicators summary</div>
+                                        <div class="insight-sub">Moving Averages, RSI, Confidence:, etc.</div>
+                                    </div>
+                                    <div class="insight-visual gauge-visual">
+                                        <svg width="40" height="30" viewBox="0 0 100 50">
+                                            <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#2a303d" stroke-width="10" stroke-linecap="round"/>
+                                            <path d="M 10 50 A 40 40 0 0 1 70 20" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/>
+                                            <polygon points="50,50 65,30 55,50" fill="#fff" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-text">
+                                        <div class="insight-label">Recent news sentiment analysis</div>
+                                        <div class="insight-sub">Analyzing recent market headlines</div>
+                                    </div>
+                                    <div class="insight-visual bars-visual" id="insight-bars">
+                                        <div class="bar bar-blue" style="height: 60%"></div>
+                                        <div class="bar bar-green" style="height: 90%"></div>
+                                        <div class="bar bar-dark" style="height: 40%"></div>
+                                        <div class="bar bar-green" style="height: 70%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Book -->
+                        <div class="card panel-half" id="orderbook-card">
+                            <h2 class="panel-title">📊 Level II Order Book</h2>
+                            <div id="orderbook-info" style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-bottom:0.75rem;">
+                                <span>Spread: <strong id="ob-spread">--</strong></span>
+                                <span>Imbalance: <strong id="ob-imbalance">--</strong></span>
+                            </div>
+                            <div id="orderbook-container" style="display:flex; gap:0.5rem;">
+                                <div style="flex:1;"><div style="font-size:0.7rem; color:var(--buy-green); margin-bottom:0.25rem;">BIDS</div><div id="ob-bids"></div></div>
+                                <div style="flex:1;"><div style="font-size:0.7rem; color:var(--sell-red); margin-bottom:0.25rem;">ASKS</div><div id="ob-asks"></div></div>
+                            </div>
+                            <div id="ob-whale" style="display:none; margin-top:0.5rem; font-size:0.75rem; color:var(--hold-yellow);">🐋 Whale order detected!</div>
+                        </div>
+
+                        <!-- Earnings Intelligence -->
+                        <div class="card panel-half" id="earnings-card">
+                            <h2 class="panel-title">📋 Earnings Intelligence</h2>
+                            <div id="earnings-content" style="font-size:0.85rem;">
+                                <div style="color:var(--text-muted); text-align:center;">Search a ticker to view earnings data</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Market Sentiment -->
+                <div class="card grid-right">
+                    <h2 class="panel-title">Market Sentiment Overview</h2>
+                    
+                    <div class="fear-greed-section" style="margin-bottom:1.5rem; text-align:center;">
+                        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">Fear & Greed Index</div>
+                        <div style="font-size:2.5rem; font-weight:700;" id="fg-score">--</div>
+                        <div style="font-size:0.9rem; font-weight:600;" id="fg-label">Loading...</div>
+                        <div id="fg-bar" style="height:6px; border-radius:3px; background:var(--border-color); margin-top:0.5rem; overflow:hidden;"><div id="fg-fill" style="height:100%; width:50%; border-radius:3px; background: linear-gradient(90deg, #ef4444, #eab308, #22c55e); transition: width 0.5s;"></div></div>
+                    </div>
+                    
+                    <div class="sentiment-tabs">
+                        <button class="tab-btn active"><span class="icon-reddit"></span> Reddit Discussions</button>
+                        <button class="tab-btn"><span class="icon-twitter"></span> Twitter Trends</button>
+                    </div>
+
+                    <div class="sentiment-content">
+                        <!-- Reddit Side -->
+                        <div class="sentiment-col reddit-col">
+                            <h3 class="col-title">Trending subreddits</h3>
+                            <ul class="trend-list">
+                                <li><span class="trend-icon wsb">😎</span> r/wallstreetbets</li>
+                                <li><span class="trend-icon inv">📈</span> r/investing</li>
+                                <li><span class="trend-icon mkt">🌎</span> r/stocks</li>
+                            </ul>
+                            
+                            <h3 class="col-title" style="margin-top: 1.5rem;">Sentiment</h3>
+                            <div class="sentiment-gauge">
+                                <svg viewBox="0 0 100 60" class="gauge-svg">
+                                    <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#2a303d" stroke-width="8" stroke-linecap="round"/>
+                                    <path id="reddit-gauge-fill" d="M 10 50 A 40 40 0 0 1 50 10" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round"/>
+                                </svg>
+                                <div class="gauge-labels">
+                                    <span class="bull">Bullish</span>
+                                    <span class="bear">Bearish</span>
+                                </div>
+                            </div>
+
+                            <h3 class="col-title" style="margin-top: 1.5rem;">Trending keywords</h3>
+                            <div class="keyword-tags">
+                                <span class="tag">r/options</span>
+                                <span class="tag">r/trading</span>
+                                <span class="tag">r/wallstres</span>
+                                <span class="tag">r/investing</span>
+                                <span class="tag">r/wrdins</span>
+                                <span class="tag">r/dowjs</span>
+                            </div>
+                            
+                            <h3 class="col-title" style="margin-top:1.5rem;">Sentiment Heatmap</h3>
+                            <div id="sentiment-heatmap" class="sentiment-heatmap-grid"></div>
+
+                            <div class="feed-list" id="reddit-feed" style="margin-top: 1.5rem;">
+                                <div class="feed-item">
+                                    <div class="feed-meta">Awaiting analysis...</div>
+                                    <div class="feed-text">Search a ticker to view live Reddit discussions.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Twitter Side -->
+                        <div class="sentiment-col twitter-col">
+                            <h3 class="col-title">Trending Hashtags</h3>
+                            <ul class="trend-list hash-list">
+                                <li>#wallstreethashtags</li>
+                                <li>#trendinhashtag</li>
+                                <li>#trendanhashtag</li>
+                            </ul>
+
+                            <h3 class="col-title" style="margin-top: 1.5rem;">Sentiment Analysis</h3>
+                            <div class="sentiment-gauge">
+                                <svg viewBox="0 0 100 60" class="gauge-svg">
+                                    <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#2a303d" stroke-width="8" stroke-linecap="round"/>
+                                    <path id="twitter-gauge-fill" d="M 50 10 A 40 40 0 0 1 90 50" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+                                </svg>
+                                <div class="gauge-labels">
+                                    <span class="bull">Bullish</span>
+                                    <span class="bear">Bearish</span>
+                                </div>
+                            </div>
+
+                            <div class="feed-list" id="twitter-feed">
+                                <!-- Mock tweets will go here -->
+                                <div class="feed-item">
+                                    <div class="feed-meta">Summarized to <span style="color:var(--primary)">@...</span> 1m</div>
+                                    <div class="feed-text">AAPL moves those atrian market movements in the 21.3% marven the stock a...</div>
+                                    <div class="feed-time">2 hours ago</div>
+                                </div>
+                                <div class="feed-item">
+                                    <div class="feed-meta">Summarized from <span style="color:var(--primary)">@...</span> 7m</div>
+                                    <div class="feed-text">AAPL marves wher turning to stock. 3.0% trstart market movement to thsa...</div>
+                                    <div class="feed-time">2 hours ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- My Portfolio Page (Hidden by default) -->
+            <main class="portfolio-page" id="portfolio-page" style="display: none; padding: 2rem; flex-direction: column; gap: 1.5rem;">
+                <h1 style="margin-bottom: 1rem;">My Portfolio</h1>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                    <div class="card" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Total Account Value</span>
+                        <h2 id="full-port-total" style="font-size: 2rem;">--</h2>
+                    </div>
+                    <div class="card" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Total P/L</span>
+                        <h2 id="full-port-pnl" style="font-size: 2rem;">--</h2>
+                    </div>
+                    <div class="card" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Buying Power (Cash)</span>
+                        <h2 id="full-port-cash" style="font-size: 2rem;">--</h2>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 1rem;">
+                    <div class="card" style="display:flex; flex-direction:column; gap:0.5rem;">
+                        <span style="color:var(--text-muted); font-size:0.8rem;">Win Rate</span>
+                        <h3 id="analytics-winrate" style="font-size:1.5rem;">--</h3>
+                    </div>
+                    <div class="card" style="display:flex; flex-direction:column; gap:0.5rem;">
+                        <span style="color:var(--text-muted); font-size:0.8rem;">Profit Factor</span>
+                        <h3 id="analytics-pf" style="font-size:1.5rem;">--</h3>
+                    </div>
+                    <div class="card" style="display:flex; flex-direction:column; gap:0.5rem;">
+                        <span style="color:var(--text-muted); font-size:0.8rem;">Total Commission</span>
+                        <h3 id="analytics-commission" style="font-size:1.5rem;">--</h3>
+                    </div>
+                    <div class="card" style="display:flex; flex-direction:column; gap:0.5rem;">
+                        <span style="color:var(--text-muted); font-size:0.8rem;">Best Trade</span>
+                        <h3 id="analytics-best" style="font-size:1.5rem;">--</h3>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 1rem;">
+                    <h2 class="panel-title">Active Positions</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Ticker</th>
+                                <th>Shares</th>
+                                <th>Avg Cost</th>
+                                <th>Current Price</th>
+                                <th>Market Value</th>
+                                <th>Total Return</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-port-positions">
+                            <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No positions</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card" style="margin-top: 1rem;">
+                    <h2 class="panel-title">Recent Trade History</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Action</th>
+                                <th>Ticker</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-trade-history">
+                            <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No trade history</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+
+            <!-- Market Predictions Page (Hidden by default) -->
+            <main class="predictions-page" id="predictions-page" style="display: none; padding: 2rem; flex-direction: column; gap: 1.5rem;">
+                <h1 style="margin-bottom: 1rem;">Market Predictions History</h1>
+                
+                <div class="card">
+                    <h2 class="panel-title">Past Predictions Log</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Ticker</th>
+                                <th>ML Signal</th>
+                                <th>Confidence</th>
+                                <th>Predicted Return</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-predictions-history">
+                            <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No predictions logged yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+
+            <!-- Social Sentiment Page (Hidden by default) -->
+            <main class="social-page" id="social-page" style="display: none; padding: 2rem; flex-direction: column; gap: 1.5rem;">
+                <h1 style="margin-bottom: 1rem;">Social Sentiment History</h1>
+                
+                <div class="card">
+                    <h2 class="panel-title">Past Social Sentiment Log</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Ticker</th>
+                                <th>Overall Sentiment</th>
+                                <th>Ensemble Score</th>
+                                <th>Posts Analyzed</th>
+                            </tr>
+                        </thead>
+                        <tbody id="full-social-history">
+                            <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No sentiment data logged yet</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+            
+            <!-- Macro Regime Page -->
+            <main class="macro-page" id="macro-page" style="display:none; padding:2rem; flex-direction:column; gap:1.5rem;">
+                <h1 style="margin-bottom:1rem;">Macro Regime Dashboard</h1>
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;">
+                    <div class="card" style="text-align:center;"><div style="color:var(--text-muted); font-size:0.8rem;">VIX</div><h2 id="macro-vix" style="font-size:2rem;">--</h2><div id="macro-vix-status" style="font-size:0.8rem;">--</div></div>
+                    <div class="card" style="text-align:center;"><div style="color:var(--text-muted); font-size:0.8rem;">DXY (Dollar)</div><h2 id="macro-dxy" style="font-size:2rem;">--</h2><div id="macro-dxy-trend" style="font-size:0.8rem;">--</div></div>
+                    <div class="card" style="text-align:center;"><div style="color:var(--text-muted); font-size:0.8rem;">10Y Yield</div><h2 id="macro-yield" style="font-size:2rem;">--</h2><div id="macro-yield-status" style="font-size:0.8rem;">--</div></div>
+                    <div class="card" style="text-align:center;"><div style="color:var(--text-muted); font-size:0.8rem;">Market Regime</div><h2 id="macro-regime" style="font-size:1.5rem;">--</h2><div id="macro-strategy" style="font-size:0.8rem;">--</div></div>
+                </div>
+                <div class="card"><h2 class="panel-title">Strategy Allocation</h2><div id="macro-allocation" style="display:flex; gap:1rem; height:30px; border-radius:8px; overflow:hidden;"></div><div id="macro-alloc-labels" style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem;"></div></div>
+                <div class="card"><h2 class="panel-title">Regime Timeline (12 Months)</h2><div id="regime-timeline" class="regime-row"></div></div>
+            </main>
+            
+            <!-- Risk Monitor Page -->
+            <main class="risk-page" id="risk-page" style="display:none; padding:2rem; flex-direction:column; gap:1.5rem;">
+                <h1 style="margin-bottom:1rem;">Risk Monitor</h1>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;">
+                    <div class="card" style="text-align:center;"><div style="color:var(--text-muted); font-size:0.8rem;">Anomaly Score</div><h2 id="risk-score" style="font-size:3rem;">--</h2></div>
+                    <div class="card" style="text-align:center;"><div style="color:var(--text-muted); font-size:0.8rem;">Threat Level</div><h2 id="risk-threat" style="font-size:2rem;">--</h2></div>
+                    <div class="card" style="text-align:center;"><div style="color:var(--text-muted); font-size:0.8rem;">Recommendation</div><div id="risk-recommendation" style="font-size:1rem; margin-top:0.5rem;">--</div></div>
+                </div>
+                <div class="card"><h2 class="panel-title">Anomaly Factors</h2>
+                    <div id="risk-factors" style="display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;"></div>
+                </div>
+                <div class="card"><h2 class="panel-title">Recent Anomaly Events</h2>
+                    <table class="data-table"><thead><tr><th>Time</th><th>Ticker</th><th>Score</th><th>Level</th><th>Description</th></tr></thead><tbody id="risk-history"><tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Loading...</td></tr></tbody></table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="./config.js?v=1"></script>
+    <script src="./app.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+[
+    {
+        "timestamp": "2026-09-04T22:30:24.552379",
+        "ticker": "AAPL",
+        "signal": "BUY",
+        "confidence": 0.9407046261470917,
+        "predicted_return": 0.0780954664599513
+    },
+    {
+        "timestamp": "2026-09-04T22:30:48.908909",
+        "ticker": "TSLA",
+        "signal": "HOLD",
+        "confidence": 0.6272266641277882,
+        "predicted_return": 0.012993181484719216
+    },
+    {
+        "timestamp": "2026-09-04T23:10:29.320710",
+        "ticker": "AAPL",
+        "signal": "HOLD",
+        "confidence": 0.5525607476877855,
+        "predicted_return": 0.0003904511572141445
+    },
+    {
+        "timestamp": "2026-09-04T23:23:57.897228",
+        "ticker": "TSLA",
+        "signal": "HOLD",
+        "confidence": 0.568242245835257,
+        "predicted_return": -0.05970420123025127
+    },
+    {
+        "timestamp": "2026-09-04T23:24:21.561048",
+        "ticker": "NVDA",
+        "signal": "SELL",
+        "confidence": 0.7538707875775695,
+        "predicted_return": -0.017317855214957253
+    },
+    {
+        "timestamp": "2026-09-05T03:23:54.823693",
+        "ticker": "AAPL",
+        "signal": "SELL",
+        "confidence": 0.7346310054705179,
+        "predicted_return": -0.05107074061022479
+    },
+    {
+        "timestamp": "2026-09-05T03:46:26.449383",
+        "ticker": "AAPL",
+        "signal": "HOLD",
+        "confidence": 0.6190737735061851,
+        "predicted_return": -0.07567926187209884
+    },
+    {
+        "timestamp": "2026-09-05T03:49:13.033754",
+        "ticker": "AAPL",
+        "signal": "HOLD",
+        "confidence": 0.7385587444012071,
+        "predicted_return": 0.09919184475740014
+    },
+    {
+        "timestamp": "2026-09-05T03:51:48.143158",
+        "ticker": "AAPL",
+        "signal": "SELL",
+        "confidence": 0.5335241309874409,
+        "predicted_return": -0.021130322883270686
+    },
+    {
+        "timestamp": "2026-09-05T03:56:07.935612",
+        "ticker": "AAPL",
+        "signal": "HOLD",
+        "confidence": 0.9145984139242508,
+        "predicted_return": 0.0622943347801741
+    },
+    {
+        "timestamp": "2026-09-05T03:59:24.982591",
+        "ticker": "TSLA",
+        "signal": "BUY",
+        "confidence": 0.504429412744563,
+        "predicted_return": -0.052809413296533304
+    },
+    {
+        "timestamp": "2026-09-05T04:02:38.476737",
+        "ticker": "AAPL",
+        "signal": "BUY",
+        "confidence": 0.7789819739976026,
+        "predicted_return": -0.04595933112697712
+    },
+    {
+        "timestamp": "2026-09-05T10:48:52.940329",
+        "ticker": "AAPL",
+        "signal": "HOLD",
+        "confidence": 0.5778496419707978,
+        "predicted_return": -0.07486311156257289
+    }
+]
