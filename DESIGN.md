@@ -33,7 +33,20 @@ Both files should be regenerated from a single pinned run before quoting backtes
 
 `contracts/src/OptimisticInferenceEscrow.sol` implements the minimal commit-reveal escrow state machine with pluggable `IInferenceVerifier` (ready to accept an EZKL-generated Solidity verifier).
 
-## 5. Known Limitations & What Still Needs Measuring
+## 5. Verified End-to-End EZKL Halo2 Benchmark (`DistilledStudentMLP(62->16->3, relu)`)
 
-- Real EZKL proving time, peak RAM, proof size, and on-chain Solidity verifier gas require installing `zkml/requirements-zkml.txt` (`ezkl`, `onnx`, `onnxruntime`). Current `zkml/benchmark_ezkl.py` runs in pure-PyTorch quantization-drift simulation mode (`mode = quant_sim`).
-- `OptimisticInferenceEscrow.sol` uses a `MockVerifier` in unit tests until a real EZKL verifier contract is generated and linked.
+Measured locally with `ezkl 23.0.5` (`zkml/run_ezkl_e2e.py`) and Foundry `solc 0.8.28` (`contracts/test/RealHalo2Verifier.t.sol`):
+- **Parameters:** `1,059` (`input_visibility=private`, `param_visibility=fixed`, `output_visibility=public`)
+- **Circuit size:** `logrows = 15`, `input_scale = 13`, `param_scale = 13` (calibration `max_abs_error = 0.000230`)
+- **Timing:** compile `0.687s` · setup `3.143s` · prove `3.619s` · local verify `0.102s`
+- **Proof size (`proof.json`):** `17,702` bytes
+- **On-chain EVM verification gas (`Halo2Verifier.verifyProof`):** **`466,499` gas**
+
+### Real Issues Hit & Documented
+1. **Windows `HOME` panic in `ezkl 23.0.5`:** `ezkl.setup()` panicked in `src/execute.rs:75` (`env::var("HOME").unwrap()`) when only `USERPROFILE` was set; `run_ezkl_e2e.py` sets `HOME=USERPROFILE` automatically on Windows.
+2. **Async API & positional arg change in `ezkl 23.x`:** `get_srs()` requires `await` inside an event loop, and `prove()` no longer accepts a positional `"single"` string before `srs_path`.
+3. **Calibration decomposition warnings:** EZKL automatically searched past `base=16384, n=2` integer overflow errors before settling on `input_scale=13, param_scale=13`.
+
+## 6. Known Limitations
+
+- `OptimisticInferenceEscrow.sol` unit tests use `MockVerifier` because `OptimisticInferenceEscrow.challenge()` expects `instances[0]` to be a hashed output while `Halo2Verifier` verifies raw scaled logit instances directly. Connecting the two requires hashing/binding the proved logit instances inside the escrow adapter.

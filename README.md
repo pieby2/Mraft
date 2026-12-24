@@ -35,6 +35,7 @@ Market Features (62) ─► Full MRAFT (TFT + BiMamba + Stockformer + GAT + Cros
 | --- | --- |
 | `results/summary.json` (`RELIANCE.NS`, 62 features, 4.53M params) | `direction_accuracy`: `0.6709`, `signal_accuracy`: `0.5495`, `total_return`: `0.852`, `sharpe`: `0.98`, `sortino`: `1.36`, `max_drawdown`: `-0.1089`, `trades`: `142` |
 | `results/test_metrics.json` (`train.py` output) | `val_loss`: `0.3632`, `accuracy`: `0.6198`, `direction_accuracy`: `0.4824` |
+| `zkml/results/ezkl_e2e_metrics.json` (`DistilledStudentMLP(62->16->3, relu)`, `ezkl 23.0.5`) | `params`: `1,059`, `logrows`: `15`, `scale`: `13`, `prove`: `3.619s`, `verify`: `0.102s`, `proof.json`: `17,702 B`, **EVM verify gas: `466,499`** |
 
 ## Stack (from `requirements.txt` & `zkml/requirements-zkml.txt`)
 
