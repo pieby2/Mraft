@@ -1,0 +1,15 @@
+{
+  "params": {
+    "c_opt_usd": 0.02,
+    "c_prove_usd": 0.15,
+    "c_verify_usd": 0.35,
+    "c_dispute_overhead_usd": 0.05,
+    "cheat_gain_usd": 2.0,
+    "detection_prob": 0.25
+  },
+  "c_zk_usd": 0.5,
+  "c_fraud_usd": 0.55,
+  "break_even_dispute_rate_p_star": 0.8727,
+  "min_honest_bond_b_star_usd": 8.0,
+  "note": "Illustrative cost parameters \u2014 replace with measured EZKL gas/compute costs from --with-ezkl."
+}

@@ -1,0 +1,30 @@
+{
+  "ezkl_version": "23.0.5",
+  "model": "DistilledStudentMLP(62->16->3, relu)",
+  "params": 1059,
+  "logrows": 15,
+  "input_scale": [
+    13
+  ],
+  "param_scale": [
+    13
+  ],
+  "compile_s": 0.687,
+  "setup_s": 3.143,
+  "prove_s": 3.619,
+  "verify_s": 0.102,
+  "proof_json_bytes": 17702,
+  "verified": true,
+  "fp32_logits": [
+    0.069903,
+    -0.386733,
+    -0.063173
+  ],
+  "instances": [
+    [
+      "3e02000000000000000000000000000000000000000000000000000000000000",
+      "9ff3ffef93f5e1439170b97948e833285d588181b64550b829a031e1724e6430",
+      "fbfdffef93f5e1439170b97948e833285d588181b64550b829a031e1724e6430"
+    ]
+  ]
+}
